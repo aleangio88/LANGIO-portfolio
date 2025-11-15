@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Alessio Angioli – Digital Creative CV</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #050015;
+      --bg-alt: #0a0422;
+      --neon-pink: #ff4fd8;
+      --neon-blue: #4fd9ff;
+      --neon-purple: #a464ff;
+      --text-main: #ffffff;
+      --text-muted: #c5c5ff;
+      --glass: rgba(9, 6, 40, 0.7);
+      --border-glass: rgba(255, 255, 255, 0.14);
+      --radius-lg: 22px;
+      --radius-sm: 12px;
+      --shadow-neon: 0 0 30px rgba(255, 79, 216, 0.45);
+      --transition: 0.25s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(79, 217, 255, 0.3), transparent 55%),
+        radial-gradient(circle at 90% 10%, rgba(255, 79, 216, 0.35), transparent 55%),
+        radial-gradient(circle at 50% 100%, rgba(164, 100, 255, 0.28), transparent 55%),
+        var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 40px 16px;
+    }
+
+    .cv-wrapper {
+      width: 100%;
+      max-width: 980px;
+      border-radius: 32px;
+      background: radial-gradient(circle at top left, rgba(255, 79, 216, 0.06), transparent 55%);
+      box-shadow:
+        0 0 40px rgba(0, 0, 0, 0.75),
+        0 0 80px rgba(79, 217, 255, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 36px 32px 40px;
+      backdrop-filter: blur(18px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      filter: blur(18px);
+      opacity: 0.58;
+      pointer-events: none;
+      z-index: -1;
+    }
+    .orb-1 {
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(255, 79, 216, 0.9), transparent 60%);
+      top: -80px;
+      left: -60px;
+    }
+    .orb-2 {
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(79, 217, 255, 0.9), transparent 60%);
+      top: -60px;
+      right: -40px;
+    }
+    .orb-3 {
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(164, 100, 255, 0.8), transparent 60%);
+      bottom: -120px;
+      left: 30%;
+    }
+
+    /* HEADER */
+    .cv-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+      align-items: flex-end;
+    }
+
+    .cv-name-block {
+      flex: 1 1 260px;
+    }
+
+    .cv-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .cv-name {
+      font-size: clamp(2.3rem, 4vw, 2.9rem);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .cv-name span {
+      background: linear-gradient(90deg, var(--neon-pink), var(--neon-blue));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .cv-role {
+      margin-top: 12px;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .cv-contact {
+      text-align: right;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .cv-contact a {
+  color: #00d4ff !important;
+  text-decoration: none;
+    }
+
+    /* GRID */
+    .cv-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    @media (min-width: 900px) {
+      .cv-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, rgba(255, 79, 216, 0.12), transparent 70%),
+                  radial-gradient(circle at bottom right, rgba(79, 217, 255, 0.1), transparent 70%),
+                  var(--glass);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-glass);
+      padding: 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(14px);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      background: radial-gradient(circle, rgba(255, 79, 216, 0.7), rgba(164, 100, 255, 0.4));
+      margin-bottom: 10px;
+      box-shadow: 0 0 20px rgba(255, 79, 216, 0.6);
+    }
+
+    .card-title .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    .card-body {
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .card-body ul {
+      list-style: none;
+      display: grid;
+      gap: 4px;
+      padding-left: 0;
+    }
+
+    .card-body li::before {
+      content: "▹";
+      color: var(--neon-pink);
+      margin-right: 6px;
+    }
+
+    .timeline-item {
+      margin-bottom: 10px;
+    }
+
+    .timeline-item b {
+      color: var(--neon-blue);
+    }
+
+    .skills-columns {
+      display: grid;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    @media (min-width: 700px) {
+      .skills-columns {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* LANGUAGES */
+    .languages {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .lang-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(7, 2, 40, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 0.75rem;
+      min-width: 70px;
+    }
+
+    .level {
+      height: 4px;
+      flex: 1;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--neon-blue), var(--neon-pink));
+    }
+
+    /* FOOTER */
+    .cv-footer {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .cv-footer .btn {
+      margin-top: 12px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--neon-pink), var(--neon-blue));
+      border: none;
+      color: #fff;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.8rem;
+      display: inline-flex;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="cv-wrapper">
+
+    <!-- ORBS -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- HEADER -->
+    <header class="cv-header">
+      <div class="cv-name-block">
+        <div class="cv-label">Curriculum Vitae</div>
+        <h1 class="cv-name">Alessio <span>Angioli</span></h1>
+        <div class="cv-role">Digital Creative · Web3 & AI Enthusiast</div>
+      </div>
+
+      <div class="cv-contact">
+        Livorno, Italy<br />
+
+      </div>
+    </header>
+
+    <!-- GRID CONTENT -->
+    <main class="cv-grid">
+
+      <!-- ABOUT ME -->
+      <section class="card">
+        <div class="card-title"><span class="dot"></span>About Me</div>
+        <div class="card-body">
+          <p>
+            Passionate about technology, design, and innovation, I explore new digital tools daily to grow
+            both creatively and technically.
+          </p>
+          <p>
+            I am particularly interested in understanding programming, Web3 technologies and decentralized systems.
+            I work with creativity, attention to detail, and constant curiosity.
+          </p>
+          <p>
+            I am developing skills in Web Design, UX/UI, AI tools, Web3 platforms, and creative 3D work with Blender.
+          </p>
+        </div>
+      </section>
+
+      <!-- EDUCATION -->
+      <section class="card">
+        <div class="card-title"><span class="dot"></span>Education</div>
+        <div class="card-body">
+          <div class="timeline-item">
+            <p><b>2014–2020 · Technical Institute A. Vespucci</b><br />
+              Diploma (30/06/2020)
+            </p>
+          </div>
+
+          <div class="timeline-item">
+            <p><b>2025 · Ongoing</b><br />
+              Advanced Course in <i>Website & Web App Development with Artificial Intelligence</i>
+            </p>
+            <ul>
+              <li>Web Design & UX/UI</li>
+              <li>AI integration in digital workflows</li>
+              <li>HTML/CSS fundamentals</li>
+              <li>Programming basics</li>
+              <li>WordPress</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section class="card">
+        <div class="card-title"><span class="dot"></span>Experience</div>
+        <div class="card-body">
+          <div class="timeline-item">
+            <p><b>2022–2025 · Personal Digital Projects · Web, AI & Web3</b></p>
+            <ul>
+              <li>Website creation with AI</li>
+              <li>UI layouts using Canva and Figma</li>
+              <li>Responsive UX/UI design</li>
+              <li>Wireframing with Balsamiq</li>
+              <li>Small reusable design systems</li>
+              <li>Creative 3D design with Blender</li>
+              <li>Management of Web3 assets (NFT, tokens, crypto)</li>
+              <li>Knowledge of blockchain, wallets, and marketplaces</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS + LANGUAGES -->
+      <section class="card">
+        <div class="card-title"><span class="dot"></span>Skills & Languages</div>
+        <div class="card-body">
+          <div class="skills-columns">
+            <ul>
+              <li>Canva – Intermediate/Advanced</li>
+              <li>Figma – UI/UX Basic/Intermediate</li>
+              <li>Blender – Creative 3D</li>
+              <li>Google Analytics – Basic</li>
+              <li>Balsamiq – Wireframing</li>
+            </ul>
+
+            <ul>
+              <li>AI Tools (ChatGPT & generative apps)</li>
+              <li>HTML/CSS – Solid foundations</li>
+              <li>Programming logic</li>
+              <li>Teamwork & responsibility</li>
+              <li>Time management & problem solving</li>
+            </ul>
+          </div>
+
+          <div style="margin-top: 10px; font-size: 0.8rem; color: var(--text-muted);">
+            Languages
+          </div>
+
+          <div class="languages">
+            <div class="lang-pill">ITA (100%)<span class="level"></span></div>
+            <div class="lang-pill">ENG (70%)<span class="level"></span></div>
+            <div class="lang-pill">SPA (80%)<span class="level"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WEB3 -->
+      <section class="card">
+        <div class="card-title"><span class="dot"></span>Web3 & Crypto</div>
+        <div class="card-body">
+          <ul>
+            <li>Knowledge of Web3 ecosystems and decentralized systems</li>
+            <li>Advanced use of wallets and crypto platforms</li>
+            <li>Practical experience with NFTs: creation, management, trading</li>
+            <li>NFT marketplace navigation</li>
+            <li>Hands-on experience within Web3 projects</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="card">
+        <div class="card-title"><span class="dot"></span>Contact</div>
+        <div class="card-body">
+          <p>
+            For collaborations, digital projects or Web3/AI ideas, you can reach me here:
+          </p>
+          <ul>
+            <li>Email: <a href="mailto:alessio.angioli0@gmail.com">alessio.angioli0@gmail.com</a></li>
+            <li>Based in Livorno, Italy</li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="cv-footer">
+      Ready to grow in digital, Web3 and AI fields.
+      <br />
+      <a href="mailto:alessio.angioli0@gmail.com" class="btn">Contact Me</a>
+    </footer>
+
+  </div>
+</body>
+</html>
+
