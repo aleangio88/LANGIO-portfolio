@@ -73,7 +73,7 @@ export default function TvScreen(props)
       <mesh 
         position={[0.6, 2.45, -3.48]} 
         scale={[0.09, 0.1, 0.1]} 
-        onClick={() => handleClick("https://x.com/ChiefOfSmiles")}
+        onClick={() => handleClick("https://t.me/L4N6I0")}
       >
         <planeGeometry/>
         <meshBasicMaterial  map={xTexture} transparent />
@@ -109,7 +109,7 @@ export default function TvScreen(props)
       <mesh 
         position={[0.8, 2.25, -3.48]} 
         scale={[0.09, 0.12, 0.12]}
-        onClick={() => handleClick("https://t.me/L4N6I0")}
+        onClick={() => handleClick("mailto:alessio.angioli0@gmail.com")}
       >
         <planeGeometry/>
         <meshBasicMaterial  map={workTexture} transparent />
